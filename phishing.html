@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Phishing works because it makes you hurry</title><style>:root{--petrol:#0F4C5C;--ink:#12262E;--paper:#F5F8F8;--sun:#F4B91F;--rust:#B8410F;--mist:#D5E2E4;--slate:#4A626A;--white:#FFFFFF}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--ink)}
+body{font-family:"Trebuchet MS","Fira Sans",sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0;overflow:hidden;background:var(--paper)}
+.slide{position:absolute;inset:0;display:none;padding:72px 88px 104px;font-size:30px;line-height:1.4}
+.slide.on{display:flex;flex-direction:column}
+h1{font-size:76px;line-height:1.08;letter-spacing:-1px;text-wrap:balance}
+h2{font-size:50px;line-height:1.14;color:var(--petrol);max-width:1000px;margin-bottom:40px;text-wrap:balance}
+.small{font-size:24px;color:var(--slate)}
+.fill{flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px}
+.cols{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.big{font-size:150px;font-weight:700;line-height:1;color:var(--rust);font-variant-numeric:tabular-nums}
+/* Opening and closing: two blocks held by a finger joint */
+.cover{background:linear-gradient(to right,var(--petrol) 920px,var(--sun) 920px);color:var(--white);padding-right:440px;justify-content:center;gap:32px}
+.cover::after{content:"";position:absolute;left:920px;top:0;width:64px;height:100%;background:repeating-linear-gradient(to bottom,var(--petrol) 0 72px,var(--sun) 72px 144px)}
+.cover .small{color:var(--mist)}
+/* Click to open */
+details{background:var(--white);border:2px solid var(--mist);padding:20px 26px}
+details+details{margin-top:18px}
+summary{cursor:pointer;font-weight:700;color:var(--petrol)}
+details p{margin-top:12px;font-size:26px}
+label{display:block;font-size:26px;margin-bottom:26px}
+label b{float:right;color:var(--petrol)}
+input[type=range]{width:100%;height:36px;accent-color:var(--petrol)}
+:focus-visible{outline:4px solid var(--rust);outline-offset:4px}
+#bar{position:absolute;left:88px;right:88px;bottom:30px;display:flex;align-items:center;gap:14px;font-size:20px;color:var(--slate)}
+#prog{flex:1;display:flex;gap:4px}#prog i{flex:1;height:8px;background:var(--mist)}#prog i.done{background:var(--petrol)}
+#bar button{font:inherit;width:44px;height:44px;border:2px solid var(--petrol);background:var(--white);color:var(--petrol);cursor:pointer}
+.on-cover #bar{right:440px;color:var(--white)}.on-cover #prog i{background:#3E707D}.on-cover #prog i.done{background:var(--sun)}
+.notes{display:none}
+#notes{position:absolute;inset:auto 0 0 0;background:var(--ink);color:var(--white);padding:28px 88px;font-size:24px;line-height:1.4}
+@media(prefers-reduced-motion:no-preference){.slide.on>*{animation:in .35s ease-out}@keyframes in{from{transform:translateY(10px)}}}
+</style></head><body><main id="stage"><section class="slide cover"><h1>Phishing works because it makes you hurry</h1><p class="small">Business IT, 10.D</p><p class="notes">Ask: who has had a message this week that wanted a fast answer?</p></section>
+<section class="slide"><h2>Three signs give a fake message away</h2><div class="fill" style="gap:0"><details open><summary>It rushes you</summary><p>“Your account closes in 30 minutes.”</p></details><details><summary>The sender does not match</summary><p>The name looks right, but the address does not.</p></details><details><summary>It wants a login or a payment</summary><p>Open the real site yourself instead of using the link.</p></details></div><p class="notes">Let the class guess each sign before you open it.</p></section>
+<section class="slide"><h2>A few clicks are enough for the sender</h2><div class="cols"><div><label>Messages sent <b id="a"></b><input id="m" type="range" min="100" max="10000" step="100" value="2000"></label><label>People who click <b id="b"></b><input id="p" type="range" min="1" max="20" value="3"></label><p class="small">Example figures. Move the sliders to test your guess.</p></div><div><div class="big" id="r"></div><p>people caught</p></div></div><p class="notes">Predict first, then move the slider.</p></section>
+<section class="slide cover"><h1>Check three real messages before you leave</h1><p class="small">Which sign did you find first?</p><p class="notes">Exit task, five minutes.</p></section><nav id="bar"><button id="prev" aria-label="Previous slide">←</button><div id="prog"></div><span id="count"></span><button id="next" aria-label="Next slide">→</button></nav><aside id="notes" hidden></aside></main><script>const $=s=>document.querySelector(s),stage=$('#stage'),slides=[...document.querySelectorAll('.slide')];let n=0;
+$('#prog').innerHTML='<i></i>'.repeat(slides.length);
+function fit(){const k=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform=`scale(${k}) translate(-50%,-50%)`}
+function go(i){n=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>s.classList.toggle('on',j===n));
+stage.classList.toggle('on-cover',slides[n].classList.contains('cover'));
+document.querySelectorAll('#prog i').forEach((e,j)=>e.classList.toggle('done',j<=n));
+$('#count').textContent=`${n+1} / ${slides.length}`;$('#notes').textContent=slides[n].querySelector('.notes')?.textContent||''}
+addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select')||(e.key===' '&&e.target.closest('button,summary')))return;
+if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(n+1)}
+if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(n-1)}
+if(e.key.toLowerCase()==='n')$('#notes').hidden=!$('#notes').hidden});
+$('#prev').onclick=()=>go(n-1);$('#next').onclick=()=>go(n+1);addEventListener('resize',fit);fit();go(0);
+const u=()=>{const f=v=>v.toLocaleString('en-GB');$('#a').textContent=f(+$('#m').value);$('#b').textContent=$('#p').value+'%';$('#r').textContent=f(Math.round($('#m').value*$('#p').value/100))};$('#m').oninput=$('#p').oninput=u;u();</script></body></html>
